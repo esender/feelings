@@ -128,7 +128,7 @@ body[data-v=steps] .main,body:not([data-v=steps]) #steps{display:none}
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px;margin-top:14px}
 .trio h4{margin:0;font-size:17px}.trio h4 button{border:0;min-height:44px;padding:4px 14px;border-radius:12px;color:var(--on);font-weight:700;text-align:left}
 .trio p{margin-top:6px}.trio .d{color:var(--soft);font-size:15px}
-footer{color:var(--soft);font-size:14px;padding-block:0 40px}footer p{max-width:80ch}
+footer{color:var(--soft);font-size:14px;padding-block:0 40px}footer p{max-width:80ch}@media(max-width:699px){footer{padding-top:32px}}
 </style>
 <section class="list"><div class="wrap">
   <h2>То же самое списком</h2>
@@ -908,7 +908,7 @@ function steps(rev,quiet){
   if(n)path.unshift('<button data-i="-1">Я чувствую</button>');
   const row=(k,sub,w)=>`<button data-i="${k.i}" style="background:${tint(k.fam.c,w)}"><span><b>${k.n}</b>${sub}</span><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button>`;
   let h=path.length?`<div class="crumb">${path.join('<span>→</span>')}</div>`:'';
-  if(!n)h+=`<h2 class="ask" tabindex="-1">Я чувствую…</h2><p class="hint">Выберите, что ближе всего. Уточнить можно будет дальше.</p><div class="opts">${fams.map(f=>row(f,f.kids.slice(0,3).map(k=>k.n.toLowerCase()).join(', '),100)).join('')}</div>`;
+  if(!n)h+=`<h2 class="ask" tabindex="-1">Я чувствую…</h2><div class="opts">${fams.map(f=>row(f,f.kids.slice(0,3).map(k=>k.n.toLowerCase()).join(', '),100)).join('')}</div>`;
   else if(n.k!='s')h+=`<h2 class="ask" tabindex="-1">${n.n}. ${n.k=='f'?'Что ближе?':'Что точнее?'}</h2><p class="hint">${n.d}</p><div class="opts">${n.kids.map(k=>row(k,k.d,n.k=='f'?76:55)).join('')}</div>`;
   else h+=`<article class="card" style="background:${tint(n.fam.c,78)}">${cardHTML(n).replace('<h2>','<h2 class="ask" tabindex="-1">')}</article>`;
   if(n&&n.k=='g')h+=`<div class="about"><p><b>${n.say}</b></p><p>${n.dif}</p></div>`;
